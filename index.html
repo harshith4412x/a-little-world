@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#0a0f16" id="themeMeta">
 <title>A Little World</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1703020384441523" crossorigin="anonymous"></script>
+
 <script src="profiles.js"></script>
 <style>
 /* DEEP SPACE / MIND PALETTE (Dark by default for maximum immersion) */
@@ -94,7 +98,7 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 /* MONETIZATION: AD SLOTS */
 .ad-slot {
   margin: 24px 0; border: 1px dashed var(--line-strong); border-radius: 20px; background: rgba(0,0,0,0.2);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 20px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; overflow: hidden; min-height: 120px;
 }
 .ad-slot span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
 .ad-slot div { font-size: 14px; color: var(--ink-soft); }
@@ -184,7 +188,16 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 
       <div class="ad-slot">
         <span>Sponsored Discovery</span>
-        <div>Your AdMob / AdSense Space Here</div>
+        <!-- Google AdSense Unit (Home) -->
+        <ins class="adsbygoogle"
+             style="display:block; width:100%; min-height:90px;"
+             data-ad-client="ca-pub-1703020384441523"
+             data-ad-slot="INSERT_SLOT_ID_HERE"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
       </div>
 
       <div class="glass-card action-card" onclick="openView('view-private')">
@@ -283,7 +296,16 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 
       <div class="ad-slot" style="margin-top:40px;">
         <span>Sponsored</span>
-        <div>Ad Space</div>
+        <!-- Google AdSense Unit (Vault) -->
+        <ins class="adsbygoogle"
+             style="display:block; width:100%; min-height:90px;"
+             data-ad-client="ca-pub-1703020384441523"
+             data-ad-slot="INSERT_SLOT_ID_HERE"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
       </div>
     </div>
 
