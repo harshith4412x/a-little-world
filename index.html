@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0a0f16" id="themeMeta">
-<title>A Little World</title>
+<title>A Little World - AI Personality Reflection</title>
+<meta name="description" content="A Little World uses AI and cognitive psychology to map your personality traits without boxing you into generic labels. Discover your inner narrative.">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Google AdSense -->
@@ -54,15 +55,15 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opac
 
 /* APP LAYOUT */
 .app-container { height: 100vh; display: flex; flex-direction: column; position: relative; z-index: 1; }
-.topbar { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
-.brand { font-size: 13px; letter-spacing: 0.2em; font-weight: 700; text-transform: uppercase; user-select: none; }
+.topbar { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 10; flex-shrink: 0; }
+.brand { font-size: 13px; letter-spacing: 0.2em; font-weight: 700; text-transform: uppercase; user-select: none; cursor: pointer; }
 .brand span { color: var(--accent); }
 .top-tools { display: flex; gap: 12px; }
 
 /* VIEW MANAGER (Tabs) */
 .view-area { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; padding-bottom: 90px; }
 .view { position: absolute; inset: 0; padding: 0 24px; opacity: 0; pointer-events: none; transform: translateX(20px); transition: opacity 0.4s ease, transform 0.4s var(--spring); overflow-y: auto; padding-bottom: 100px; }
-.view.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
+.view.active { opacity: 1; pointer-events: auto; transform: translateX(0); position: relative; }
 
 /* BOTTOM NAVIGATION */
 .bottom-nav {
@@ -72,7 +73,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opac
 }
 .nav-item {
   display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted);
-  font-size: 10px; font-weight: 600; letter-spacing: 0.05em; transition: color 0.3s ease, transform 0.2s var(--spring);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.05em; transition: color 0.3s ease, transform 0.2s var(--spring); cursor: pointer;
 }
 .nav-item i { font-size: 22px; font-style: normal; margin-bottom: 2px; }
 .nav-item.active { color: var(--accent); transform: translateY(-3px); }
@@ -80,16 +81,16 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opac
 
 /* UI COMPONENTS */
 .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-h1.title { font-family: var(--serif); font-size: clamp(36px, 6vw, 54px); font-weight: 400; line-height: 1.1; margin: 12px 0 16px; letter-spacing: -0.03em; }
+h1.title { font-family: var(--serif); font-size: clamp(32px, 6vw, 54px); font-weight: 400; line-height: 1.1; margin: 12px 0 16px; letter-spacing: -0.03em; }
 p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px; }
 
 /* CARDS */
 .glass-card {
   background: var(--card-glass); backdrop-filter: blur(16px); border: 1px solid var(--line);
-  border-radius: 28px; padding: 28px; transition: transform 0.3s var(--spring), border-color 0.3s ease; position: relative; overflow: hidden;
+  border-radius: 28px; padding: 28px; transition: transform 0.3s var(--spring), border-color 0.3s ease; position: relative; overflow: hidden; margin-bottom: 16px;
 }
 .glass-card:active { transform: scale(0.98); }
-.action-card { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; cursor: pointer; }
+.action-card { display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
 .action-card .icon { width: 44px; height: 44px; border-radius: 14px; background: var(--accent-bg); color: var(--accent); display: grid; place-items: center; font-size: 20px; margin-bottom: 8px; }
 .action-card h3 { font-family: var(--serif); font-size: 22px; margin: 0; font-weight: 400; }
 .action-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
@@ -101,7 +102,6 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
   display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; overflow: hidden; min-height: 120px;
 }
 .ad-slot span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
-.ad-slot div { font-size: 14px; color: var(--ink-soft); }
 
 /* BUTTONS & FORMS */
 .btn {
@@ -150,6 +150,13 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 
 .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--card); border: 1px solid var(--accent); color: var(--ink); padding: 12px 24px; border-radius: 99px; font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.3s; z-index: 200; box-shadow: var(--shadow); pointer-events: none; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* CONTENT BLOCKS (For Legal/About views) */
+.text-block h2 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 24px 0 12px; color: var(--ink); }
+.text-block p, .text-block li { font-size: 14px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 16px; }
+.text-block ul { padding-left: 20px; margin-bottom: 16px; }
+.footer-links a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -206,6 +213,26 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
         <h3>Know me better</h3>
         <p>A personal space. Password protected.</p>
       </div>
+
+      <!-- VALUE CONTENT (Prevents "Low Value Content" AdSense Rejections) -->
+      <div class="text-block" style="margin-top: 40px; padding: 24px; background: rgba(0,0,0,0.2); border-radius: 24px; border: 1px solid var(--line);">
+        <div class="eyebrow">Methodology</div>
+        <h2>The Science of Reflection</h2>
+        <p>A Little World is built on established principles of cognitive psychology, designed to map your unique personality traits without boxing you into generic, rigid labels.</p>
+        <p>Most of our daily lives are governed by fast, intuitive, and automatic reactions—what psychologist Daniel Kahneman calls <strong>System 1 thinking</strong>. However, to truly understand our underlying traits, we need to activate <strong>System 2 thinking</strong>: our slower, analytical, and more deliberate cognitive processor.</p>
+        <p>By asking carefully calibrated, reflective questions, our AI bypasses surface-level assumptions and analyzes your cognitive heuristics, bias tendencies, and core values. It then synthesizes these data points into a narrative format. Through storytelling, abstract psychological concepts become a tangible "world" you can explore, save, and reflect upon.</p>
+      </div>
+
+      <!-- SITE FOOTER -->
+      <footer style="margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.8;">
+        <div class="footer-links" style="display:flex; justify-content:center; gap:16px; margin-bottom:12px; flex-wrap:wrap;">
+          <a href="#" onclick="openView('view-about')">About & FAQ</a>
+          <a href="#" onclick="openView('view-privacy')">Privacy Policy</a>
+          <a href="#" onclick="openView('view-terms')">Terms & Conditions</a>
+        </div>
+        <div>Contact us: <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent); text-decoration:none;">f2gamerz2345@gmail.com</a></div>
+        <div style="margin-top:8px;">&copy; 2026 A Little World. All rights reserved.</div>
+      </footer>
     </div>
 
     <!-- VIBE CHECK (Pre-Quiz) -->
@@ -298,15 +325,78 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
         <span>Sponsored</span>
         <!-- meonix-vault -->
         <ins class="adsbygoogle"
+             id="vaultAdIns"
              style="display:block; width:100%; min-height:90px;"
              data-ad-client="ca-pub-1703020384441523"
              data-ad-slot="6249692380"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
       </div>
+    </div>
+
+    <!-- INFO PAGES (ABOUT / FAQ) -->
+    <div class="view text-block" id="view-about">
+      <button class="btn btn-secondary" style="margin-bottom:24px;" onclick="openView('view-home')">← Back</button>
+      <div class="eyebrow">Information</div>
+      <h1 class="title">About & FAQ</h1>
+      
+      <h2>What is A Little World?</h2>
+      <p>A Little World is an interactive psychological web application designed to help users explore their own cognitive behaviors, decision-making patterns, and personality traits. Instead of providing generic personality labels, the app uses AI to reflect your answers back to you as a nuanced story.</p>
+      
+      <h2>How does the AI work?</h2>
+      <p>When you answer the situational prompts, the system evaluates your choices against cognitive models (like System 1 and System 2 thinking). Our backend AI synthesizes these choices to generate custom traits, "working on" challenges, and deep psychological insights tailored uniquely to your session.</p>
+
+      <h2>Are my results permanent?</h2>
+      <p>No. Just like human moods, your reflection can change. The way you answer a prompt when you are "Calm & clear" might differ from when you are "A bit tired." We encourage returning to the experience in different mental states to see how your "world" shifts.</p>
+
+      <h2>Who created this?</h2>
+      <p>A Little World is an experimental project built to encourage metacognition and self-discovery in a low-pressure, visually calming environment. For support or inquiries, contact us at <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent);">f2gamerz2345@gmail.com</a>.</p>
+    </div>
+
+    <!-- PRIVACY POLICY -->
+    <div class="view text-block" id="view-privacy">
+      <button class="btn btn-secondary" style="margin-bottom:24px;" onclick="openView('view-home')">← Back</button>
+      <div class="eyebrow">Legal</div>
+      <h1 class="title">Privacy Policy</h1>
+      <p><strong>Last Updated: December 2026</strong></p>
+      
+      <h2>1. Information We Collect</h2>
+      <p>We collect information you provide directly to us when you use A Little World. This includes the name you enter and the multiple-choice answers you provide during the reflection quiz. We also collect non-identifiable usage data to improve the application.</p>
+      
+      <h2>2. How We Use Your Data</h2>
+      <p>The answers you provide are processed by our backend AI system strictly to generate your personalized psychological story. We do not use your personality answers to identify you personally outside of the application.</p>
+      
+      <h2>3. Third-Party Advertising</h2>
+      <p>We use Google AdSense to serve advertisements on our site. Google uses cookies to serve ads based on your prior visits to our website or other websites. You may opt out of personalized advertising by visiting Google's Ads Settings.</p>
+      
+      <h2>4. Local Storage</h2>
+      <p>Your personal "Vault" saves, name, and quiz progress are stored locally on your device (using LocalStorage). If you clear your browser cache, this data will be deleted.</p>
+
+      <h2>5. Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, please contact us at: <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent);">f2gamerz2345@gmail.com</a></p>
+    </div>
+
+    <!-- TERMS & CONDITIONS -->
+    <div class="view text-block" id="view-terms">
+      <button class="btn btn-secondary" style="margin-bottom:24px;" onclick="openView('view-home')">← Back</button>
+      <div class="eyebrow">Legal</div>
+      <h1 class="title">Terms & Conditions</h1>
+      <p><strong>Last Updated: December 2026</strong></p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By accessing and using A Little World (the "Service"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by these terms, please do not use this Service.</p>
+
+      <h2>2. Nature of the Service</h2>
+      <p>A Little World is an entertainment and self-reflection tool. The AI-generated insights, traits, and stories provided by the Service are not professional psychological evaluations, medical diagnoses, or definitive statements of fact. They are generated for personal reflection and enjoyment.</p>
+
+      <h2>3. User Conduct</h2>
+      <p>You agree to use the Service only for lawful purposes. You must not use the site in any way that causes, or may cause, damage to the website or impairment of the availability or accessibility of the website.</p>
+
+      <h2>4. Intellectual Property</h2>
+      <p>The design, layout, and original content of A Little World are owned by the creator. You may share your generated stories and insights, but you may not replicate or reverse-engineer the application infrastructure.</p>
+
+      <h2>5. Contact</h2>
+      <p>For any questions regarding these Terms, contact <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent);">f2gamerz2345@gmail.com</a>.</p>
     </div>
 
   </div>
@@ -347,6 +437,7 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 const WORKER_URL = "https://gentle-wood-0b71.harshith4412x.workers.dev/";
 let currentView = 'view-home';
 let eggCount = 0;
+let vaultAdLoaded = false; // Tracks if AdSense for Vault was pushed
 
 /* QUIZ DATA */
 const questions = [
@@ -405,7 +496,18 @@ function switchNav(id, el) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
   openView(id);
-  if(id === 'view-vault') renderVault();
+  
+  if (id === 'view-vault') {
+    renderVault();
+    // Load vault ad only when it becomes visible
+    if (!vaultAdLoaded) {
+      vaultAdLoaded = true;
+      setTimeout(() => {
+        try { (adsbygoogle = window.adsbygoogle || []).push({}); } 
+        catch (e) { console.error("AdSense Error:", e); }
+      }, 150);
+    }
+  }
 }
 
 /* FEATURE 10 & 6: Vibe Check & Dynamic Aurora */
@@ -430,7 +532,6 @@ function checkAutoSave() {
   const saved = localStorage.getItem('alw_quiz');
   if(saved) {
     quizState = JSON.parse(saved);
-    // Silent background load logic can go here
   }
 }
 
@@ -577,6 +678,11 @@ function createParticles(x, y) {
     document.body.appendChild(p);
     setTimeout(() => p.remove(), 1000);
   }
+}
+
+// Fixed loadVault declaration to prevent error if it was missing before
+function loadVault() {
+  // Can be used for silent background tasks if needed
 }
 
 function renderVault() {
