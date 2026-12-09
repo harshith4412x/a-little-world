@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0a0f16" id="themeMeta">
-<title>A Little World - AI Personality Reflection</title>
-<meta name="description" content="A Little World uses AI and cognitive psychology to map your personality traits without boxing you into generic labels. Discover your inner narrative.">
+<title>A Little World — Cognitive Reflection & Personality Mapping</title>
+<meta name="description" content="Explore how you perceive, decide, and update beliefs across 10 cognitive dimensions. A Little World turns reflective psychology prompts into a personal narrative without rigid labels.">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Google AdSense -->
@@ -13,14 +13,14 @@
 
 <script src="profiles.js"></script>
 <style>
-/* DEEP SPACE / MIND PALETTE (Dark by default for maximum immersion) */
+/* DEEP SPACE / MIND PALETTE */
 :root {
   --ink: #eaf0f6;
   --ink-soft: #aab8c7;
   --muted: #6e849c;
   --paper: #0a0f16;
   --card: #131b26;
-  --card-glass: rgba(19, 27, 38, 0.7);
+  --card-glass: rgba(19, 27, 38, 0.72);
   --line: #223042;
   --line-strong: #334863;
   --accent: #5e9ddb;
@@ -55,21 +55,23 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opac
 
 /* APP LAYOUT */
 .app-container { height: 100vh; display: flex; flex-direction: column; position: relative; z-index: 1; }
-.topbar { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 10; flex-shrink: 0; }
+.topbar { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 10; flex-shrink: 0; border-bottom: 1px solid rgba(34, 48, 66, 0.5); background: rgba(10, 15, 22, 0.6); backdrop-filter: blur(12px); }
 .brand { font-size: 13px; letter-spacing: 0.2em; font-weight: 700; text-transform: uppercase; user-select: none; cursor: pointer; }
 .brand span { color: var(--accent); }
-.top-tools { display: flex; gap: 12px; }
+.top-tools { display: flex; align-items: center; gap: 14px; }
+.top-link { color: var(--ink-soft); text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.2s; }
+.top-link:hover { color: var(--accent); }
 
-/* VIEW MANAGER (Tabs) */
+/* VIEW MANAGER */
 .view-area { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; padding-bottom: 90px; }
-.view { position: absolute; inset: 0; padding: 0 24px; opacity: 0; pointer-events: none; transform: translateX(20px); transition: opacity 0.4s ease, transform 0.4s var(--spring); overflow-y: auto; padding-bottom: 100px; }
+.view { position: absolute; inset: 0; padding: 24px; opacity: 0; pointer-events: none; transform: translateX(20px); transition: opacity 0.4s ease, transform 0.4s var(--spring); overflow-y: auto; padding-bottom: 110px; max-width: 820px; margin: 0 auto; }
 .view.active { opacity: 1; pointer-events: auto; transform: translateX(0); position: relative; }
 
 /* BOTTOM NAVIGATION */
 .bottom-nav {
-  position: fixed; bottom: 0; left: 0; right: 0; height: 84px;
-  background: rgba(10, 15, 22, 0.85); backdrop-filter: blur(20px);
-  border-top: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; padding-bottom: 15px; z-index: 50;
+  position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+  background: rgba(10, 15, 22, 0.9); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; padding-bottom: 10px; z-index: 50;
 }
 .nav-item {
   display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted);
@@ -81,16 +83,17 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opac
 
 /* UI COMPONENTS */
 .eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-h1.title { font-family: var(--serif); font-size: clamp(32px, 6vw, 54px); font-weight: 400; line-height: 1.1; margin: 12px 0 16px; letter-spacing: -0.03em; }
+h1.title { font-family: var(--serif); font-size: clamp(32px, 6vw, 52px); font-weight: 400; line-height: 1.1; margin: 12px 0 16px; letter-spacing: -0.03em; }
 p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px; }
 
 /* CARDS */
 .glass-card {
   background: var(--card-glass); backdrop-filter: blur(16px); border: 1px solid var(--line);
-  border-radius: 28px; padding: 28px; transition: transform 0.3s var(--spring), border-color 0.3s ease; position: relative; overflow: hidden; margin-bottom: 16px;
+  border-radius: 28px; padding: 26px; transition: transform 0.3s var(--spring), border-color 0.3s ease; position: relative; overflow: hidden; margin-bottom: 16px;
 }
 .glass-card:active { transform: scale(0.98); }
 .action-card { display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
+.action-card:hover { border-color: var(--line-strong); }
 .action-card .icon { width: 44px; height: 44px; border-radius: 14px; background: var(--accent-bg); color: var(--accent); display: grid; place-items: center; font-size: 20px; margin-bottom: 8px; }
 .action-card h3 { font-family: var(--serif); font-size: 22px; margin: 0; font-weight: 400; }
 .action-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
@@ -98,10 +101,10 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 
 /* MONETIZATION: AD SLOTS */
 .ad-slot {
-  margin: 24px 0; border: 1px dashed var(--line-strong); border-radius: 20px; background: rgba(0,0,0,0.2);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; overflow: hidden; min-height: 120px;
+  margin: 28px 0; border: 1px solid var(--line); border-radius: 20px; background: rgba(0,0,0,0.22);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; overflow: hidden; min-height: 110px;
 }
-.ad-slot span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+.ad-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 8px; }
 
 /* BUTTONS & FORMS */
 .btn {
@@ -124,7 +127,7 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 .star { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); position: relative; z-index: 1; transition: all 0.4s ease; }
 .star.lit { background: var(--accent); box-shadow: 0 0 10px var(--accent); transform: scale(1.3); }
 
-/* STORY DECK (3D Flipping) */
+/* STORY DECK */
 .story-wrapper { max-width: 600px; margin: 0 auto; perspective: 1200px; }
 .story-card-container { position: relative; width: 100%; min-height: 480px; transform-style: preserve-3d; transition: transform 0.6s var(--spring); }
 .story-card-container.flipped { transform: rotateY(180deg); }
@@ -151,10 +154,25 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--card); border: 1px solid var(--accent); color: var(--ink); padding: 12px 24px; border-radius: 99px; font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.3s; z-index: 200; box-shadow: var(--shadow); pointer-events: none; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* CONTENT BLOCKS (For Legal/About views) */
-.text-block h2 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 24px 0 12px; color: var(--ink); }
-.text-block p, .text-block li { font-size: 14px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 16px; }
-.text-block ul { padding-left: 20px; margin-bottom: 16px; }
+/* EDITORIAL CONTENT SECTIONS */
+.editorial-section {
+  margin-top: 32px; padding: 28px; background: rgba(19, 27, 38, 0.55);
+  border-radius: 26px; border: 1px solid var(--line);
+}
+.editorial-section h2 { font-family: var(--serif); font-size: 26px; font-weight: 400; margin: 10px 0 14px; color: var(--ink); line-height: 1.25; }
+.editorial-section h3 { font-family: var(--serif); font-size: 19px; font-weight: 400; margin: 20px 0 6px; color: var(--ink); }
+.editorial-section p, .editorial-section li { font-size: 14.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 14px; }
+.editorial-section ul { padding-left: 20px; margin: 0 0 16px; }
+.dim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.dim-item { background: rgba(10, 15, 22, 0.65); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.dim-item strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 6px; }
+.dim-item p { font-size: 13px; margin: 0; line-height: 1.6; color: var(--ink-soft); }
+
+.faq-item { border-top: 1px solid var(--line); padding: 16px 0; }
+.faq-item:first-of-type { border-top: none; padding-top: 4px; }
+.faq-item h3 { margin: 0 0 8px; font-size: 18px; }
+.faq-item p { margin: 0; font-size: 14px; }
+
 .footer-links a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
 .footer-links a:hover { color: var(--accent); }
 </style>
@@ -168,33 +186,36 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 
   <header class="topbar">
     <div class="brand" onclick="triggerEasterEgg()">A LITTLE <span>WORLD</span></div>
-    <div class="top-tools">
-      <button class="btn btn-secondary" style="padding:8px 16px; font-size:12px;" onclick="shareApp()">⎘ Share</button>
-    </div>
+    <nav class="top-tools" aria-label="Top navigation">
+      <a href="#framework" class="top-link" onclick="openView('view-home')">Framework</a>
+      <a href="#faq" class="top-link" onclick="openView('view-home')">FAQ</a>
+      <button class="btn btn-secondary" style="padding:8px 14px; font-size:12px;" onclick="shareApp()">⎘ Share</button>
+    </nav>
   </header>
 
-  <div class="view-area">
+  <main class="view-area">
     <!-- HOME VIEW -->
     <div class="view active" id="view-home">
       <div class="eyebrow" id="greetingTime">Good evening</div>
       <h1 class="title">Every mind has<br>its own <em>little world.</em></h1>
+      <p class="sub">An interactive self-reflection space that maps how you process uncertainty, update beliefs, and make decisions—without forcing you into a rigid personality type.</p>
 
       <div class="glass-card action-card" onclick="openView('view-vibe')">
         <span class="time-pill">3 min</span>
         <div class="icon">✳</div>
         <h3>Discover yourself</h3>
-        <p>Answer thoughtful questions to unlock a story mapped to your psychology.</p>
+        <p>Check in with your current mental state and answer 10 situational prompts to generate a reflective portrait.</p>
       </div>
 
       <div class="glass-card action-card" onclick="openView('view-search')">
         <span class="time-pill">Instant</span>
         <div class="icon">❀</div>
         <h3>Explore others</h3>
-        <p>Search for a specific name and uncover their written story.</p>
+        <p>Search for a specific name and read their written psychological portrait.</p>
       </div>
 
-      <div class="ad-slot">
-        <span>Sponsored Discovery</span>
+      <div class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
         <!-- meonix-home -->
         <ins class="adsbygoogle"
              style="display:block; width:100%; min-height:90px;"
@@ -214,23 +235,106 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
         <p>A personal space. Password protected.</p>
       </div>
 
-      <!-- VALUE CONTENT (Prevents "Low Value Content" AdSense Rejections) -->
-      <div class="text-block" style="margin-top: 40px; padding: 24px; background: rgba(0,0,0,0.2); border-radius: 24px; border: 1px solid var(--line);">
+      <!-- EDITORIAL CONTENT: METHODOLOGY -->
+      <article class="editorial-section" id="methodology">
         <div class="eyebrow">Methodology</div>
-        <h2>The Science of Reflection</h2>
-        <p>A Little World is built on established principles of cognitive psychology, designed to map your unique personality traits without boxing you into generic, rigid labels.</p>
-        <p>Most of our daily lives are governed by fast, intuitive, and automatic reactions—what psychologist Daniel Kahneman calls <strong>System 1 thinking</strong>. However, to truly understand our underlying traits, we need to activate <strong>System 2 thinking</strong>: our slower, analytical, and more deliberate cognitive processor.</p>
-        <p>By asking carefully calibrated, reflective questions, our AI bypasses surface-level assumptions and analyzes your cognitive heuristics, bias tendencies, and core values. It then synthesizes these data points into a narrative format. Through storytelling, abstract psychological concepts become a tangible "world" you can explore, save, and reflect upon.</p>
-      </div>
+        <h2>Why Narrative Reflection Works Better Than Rigid Labels</h2>
+        <p>Conventional personality tests compress complex human behavior into static categories or four-letter acronyms. While those labels are easy to memorize, they often flatten how people actually operate: the way you reason when you are rested and calm can look completely different from how you react under time pressure or emotional stress.</p>
+        <p>A Little World approaches self-understanding through <strong>cognitive reflection</strong> rather than fixed typing. Drawing on dual-process theory—popularized by psychologist Daniel Kahneman as <strong>System 1</strong> (fast, automatic, intuitive judgment) and <strong>System 2</strong> (slower, deliberate, analytical reasoning)—the reflection flow begins by asking about your current mental state before presenting ten everyday cognitive trade-offs.</p>
+        <p>Instead of scoring you as "good" or "bad" on a trait, the reflection translates your pattern of choices into a readable deck of traits, growth edges, and plain-language psychological breakdowns. You can flip any card to examine the underlying mental mechanism, save insights that resonate into your local Vault, or use the reflection guide to question a specific habit more deeply.</p>
+      </article>
+
+      <!-- EDITORIAL CONTENT: 10 DIMENSIONS -->
+      <article class="editorial-section" id="framework">
+        <div class="eyebrow">The 10 Dimensions</div>
+        <h2>What the Reflection Prompts Actually Measure</h2>
+        <p>Every question in A Little World corresponds to a distinct layer of everyday cognition. Together, they capture how information enters your awareness, gets filtered through prior experience, and turns into action:</p>
+
+        <div class="dim-grid">
+          <div class="dim-item">
+            <strong>1. Perception</strong>
+            <p>How you react in the first seconds after an unexpected event—whether you scan for details, trust an immediate impression, or pause to collect context.</p>
+          </div>
+          <div class="dim-item">
+            <strong>2. Belief Systems</strong>
+            <p>The primary anchor behind your opinions: lived personal history, stable core principles, verifiable data, or synthesizing multiple viewpoints.</p>
+          </div>
+          <div class="dim-item">
+            <strong>3. Belief Updating</strong>
+            <p>How your mind handles friction when strong evidence contradicts an existing view—ranging from immediate curiosity to deliberate, unhurried processing.</p>
+          </div>
+          <div class="dim-item">
+            <strong>4. Prediction</strong>
+            <p>The weight you give past patterns when forecasting what happens next, versus treating each new situation on its present facts.</p>
+          </div>
+          <div class="dim-item">
+            <strong>5. Decision-Making</strong>
+            <p>Your default balance between intuition, structured reasoning, and outside counsel when the stakes feel high.</p>
+          </div>
+          <div class="dim-item">
+            <strong>6. Metacognition</strong>
+            <p>How frequently you step outside your own thoughts to audit your reasoning—proactively, only after mistakes, or rarely because you prefer action.</p>
+          </div>
+          <div class="dim-item">
+            <strong>7. Perspective-Taking</strong>
+            <p>What you look for first during a disagreement: the other person's background, their supporting evidence, their emotional state, or clarifying your own stance.</p>
+          </div>
+          <div class="dim-item">
+            <strong>8. Core Priorities</strong>
+            <p>Which value wins when a situation gets difficult: emotional safety, preserving relationships, solving the root problem, or ensuring fairness.</p>
+          </div>
+          <div class="dim-item">
+            <strong>9. Stress &amp; Emotion</strong>
+            <p>How cognitive load changes your tempo—whether stress makes you cautious, impulsive, scattered, or intentional about slowing down.</p>
+          </div>
+          <div class="dim-item">
+            <strong>10. Environmental Influence</strong>
+            <p>How strongly your social circle and surroundings shape your choices versus how actively you filter and question outside norms.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- EDITORIAL CONTENT: VISIBLE FAQ -->
+      <section class="editorial-section" id="faq">
+        <div class="eyebrow">Frequently Asked Questions</div>
+        <h2>About A Little World</h2>
+
+        <div class="faq-item">
+          <h3>Is this a clinical psychological test or diagnosis?</h3>
+          <p>No. A Little World is an educational and self-reflection tool inspired by cognitive psychology concepts. The generated cards and chat responses are designed to spark personal awareness and structured thinking—not to diagnose, treat, or replace a licensed mental health professional.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why does the app ask how my mind feels before starting?</h3>
+          <p>Human judgment is state-dependent. Answering ten prompts while calm produces different patterns than answering while tired or anxious. Logging your starting state helps you notice how your mental energy shifts your priorities and decision style.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Where are my saved Vault cards stored?</h3>
+          <p>Everything you save to My Vault—along with your display name and in-progress quiz state—is stored locally in your browser via <code>localStorage</code>. Your quiz answers are sent to our reflection backend solely to generate your session deck.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I retake the reflection later?</h3>
+          <p>Yes. Because traits and habits shift with new experiences and moods, revisiting the reflection weeks later is one of the best ways to observe how your thinking evolves over time.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Who built A Little World and how can I get in touch?</h3>
+          <p>A Little World is an independent web project focused on calm, unhurried self-reflection. For feedback, questions, or privacy requests, reach out anytime at <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent); text-decoration:none;">f2gamerz2345@gmail.com</a>.</p>
+        </div>
+      </section>
 
       <!-- SITE FOOTER -->
       <footer style="margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.8;">
         <div class="footer-links" style="display:flex; justify-content:center; gap:16px; margin-bottom:12px; flex-wrap:wrap;">
-          <a href="#" onclick="openView('view-about'); return false;">About &amp; FAQ</a>
+          <a href="#methodology">Methodology</a>
+          <a href="#framework">Framework</a>
+          <a href="#faq">FAQ</a>
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms &amp; Conditions</a>
         </div>
-        <div>Contact us: <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent); text-decoration:none;">f2gamerz2345@gmail.com</a></div>
+        <div>Contact: <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent); text-decoration:none;">f2gamerz2345@gmail.com</a></div>
         <div style="margin-top:8px;">&copy; 2026 A Little World. All rights reserved.</div>
       </footer>
     </div>
@@ -242,7 +346,7 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
       <h1 class="title">How is your mind right now?</h1>
       <p class="sub">Your current state shapes your reflection.</p>
       <div class="options-grid">
-        <button class="opt-btn" onclick="startQuiz('calm')">Calm & clear</button>
+        <button class="opt-btn" onclick="startQuiz('calm')">Calm &amp; clear</button>
         <button class="opt-btn" onclick="startQuiz('tired')">A bit tired</button>
         <button class="opt-btn" onclick="startQuiz('racing')">Racing / Anxious</button>
       </div>
@@ -250,7 +354,7 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 
     <!-- QUIZ ENGINE -->
     <div class="view" id="view-quiz">
-      <button class="btn btn-secondary" onclick="openView('view-home')">Pause & Save</button>
+      <button class="btn btn-secondary" onclick="openView('view-home')">Pause &amp; Save</button>
       <div class="constellation" id="quizStars"></div>
       <div class="eyebrow" id="qCategory">Category</div>
       <h1 class="title" style="font-size:32px;" id="qTitle">Question?</h1>
@@ -318,45 +422,14 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
     <div class="view" id="view-vault">
       <div class="eyebrow">Your Library</div>
       <h1 class="title">My Vault</h1>
-      <p class="sub">Traits and insights you saved along the way.</p>
+      <p class="sub">Traits and insights you saved along the way. Stored privately on this device.</p>
       <div id="vaultList" style="display:grid; gap:16px;"></div>
-
-      <div class="ad-slot" style="margin-top:40px;">
-        <span>Sponsored</span>
-        <!-- meonix-vault -->
-        <ins class="adsbygoogle"
-             id="vaultAdIns"
-             style="display:block; width:100%; min-height:90px;"
-             data-ad-client="ca-pub-1703020384441523"
-             data-ad-slot="6249692380"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-      </div>
     </div>
 
-    <!-- INFO PAGES (ABOUT / FAQ) -->
-    <div class="view text-block" id="view-about">
-      <button class="btn btn-secondary" style="margin-bottom:24px;" onclick="openView('view-home')">← Back</button>
-      <div class="eyebrow">Information</div>
-      <h1 class="title">About &amp; FAQ</h1>
-      
-      <h2>What is A Little World?</h2>
-      <p>A Little World is an interactive psychological web application designed to help users explore their own cognitive behaviors, decision-making patterns, and personality traits. Instead of providing generic personality labels, the app uses AI to reflect your answers back to you as a nuanced story.</p>
-      
-      <h2>How does the AI work?</h2>
-      <p>When you answer the situational prompts, the system evaluates your choices against cognitive models (like System 1 and System 2 thinking). Our backend AI synthesizes these choices to generate custom traits, "working on" challenges, and deep psychological insights tailored uniquely to your session.</p>
-
-      <h2>Are my results permanent?</h2>
-      <p>No. Just like human moods, your reflection can change. The way you answer a prompt when you are "Calm &amp; clear" might differ from when you are "A bit tired." We encourage returning to the experience in different mental states to see how your "world" shifts.</p>
-
-      <h2>Who created this?</h2>
-      <p>A Little World is an experimental project built to encourage metacognition and self-discovery in a low-pressure, visually calming environment. For support or inquiries, contact us at <a href="mailto:f2gamerz2345@gmail.com" style="color:var(--accent);">f2gamerz2345@gmail.com</a>.</p>
-    </div>
-
-  </div>
+  </main>
 
   <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" aria-label="App navigation">
     <div class="nav-item active" onclick="switchNav('view-home', this)">
       <i>✧</i><span>Home</span>
     </div>
@@ -391,7 +464,6 @@ p.sub { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 24px
 const WORKER_URL = "https://gentle-wood-0b71.harshith4412x.workers.dev/";
 let currentView = 'view-home';
 let eggCount = 0;
-let vaultAdLoaded = false; // Tracks if AdSense for Vault was pushed
 
 /* QUIZ DATA */
 const questions = [
@@ -420,7 +492,6 @@ document.addEventListener("DOMContentLoaded", () => {
   checkAutoSave();
 });
 
-/* FEATURE 5: Time Greeting */
 function setGreeting() {
   const hr = new Date().getHours();
   let greet = "Good evening";
@@ -429,7 +500,6 @@ function setGreeting() {
   document.getElementById("greetingTime").innerText = greet + ", Explorer";
 }
 
-/* FEATURE 11: Easter Egg */
 function triggerEasterEgg() {
   eggCount++;
   if(eggCount > 4) {
@@ -439,7 +509,6 @@ function triggerEasterEgg() {
   }
 }
 
-/* VIEW ROUTING */
 function openView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -452,21 +521,9 @@ function switchNav(id, el) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
   openView(id);
-  
-  if (id === 'view-vault') {
-    renderVault();
-    // Load vault ad only when it becomes visible
-    if (!vaultAdLoaded) {
-      vaultAdLoaded = true;
-      setTimeout(() => {
-        try { (adsbygoogle = window.adsbygoogle || []).push({}); } 
-        catch (e) { console.error("AdSense Error:", e); }
-      }, 150);
-    }
-  }
+  if (id === 'view-vault') renderVault();
 }
 
-/* FEATURE 10 & 6: Vibe Check & Dynamic Aurora */
 function startQuiz(vibe) {
   quizState.vibe = vibe;
   const aurora = document.getElementById("auroraBg");
@@ -483,7 +540,6 @@ function startQuiz(vibe) {
   openView('view-quiz');
 }
 
-/* FEATURE 13: Auto-Save */
 function checkAutoSave() {
   const saved = localStorage.getItem('alw_quiz');
   if(saved) {
@@ -491,7 +547,6 @@ function checkAutoSave() {
   }
 }
 
-/* QUIZ ENGINE */
 function renderQ() {
   const q = questions[quizState.index];
   document.getElementById("qCategory").innerText = q.c;
@@ -504,7 +559,6 @@ function renderQ() {
   });
   document.getElementById("qOptions").innerHTML = html;
 
-  // Constellation Map
   let stars = "";
   for(let i=0; i<10; i++) {
     stars += `<div class="star ${i <= quizState.index ? 'lit' : ''}"></div>`;
@@ -537,7 +591,6 @@ async function quizNext() {
   }
 }
 
-/* PREDEFINED SEARCH */
 document.getElementById("searchInput").addEventListener("keydown", (e) => {
   if(e.key === "Enter") {
     const q = e.target.value.toLowerCase().trim();
@@ -558,7 +611,6 @@ function loadProfile(key) {
   if(p) buildDeck(p, p.displayName || key);
 }
 
-/* PRIVATE UNLOCK */
 async function unlockPrivate() {
   const pwd = document.getElementById("pwdInput").value;
   try {
@@ -569,7 +621,6 @@ async function unlockPrivate() {
   } catch(e) { showToast("Connection offline."); }
 }
 
-/* STORY DECK ENGINE */
 function buildDeck(story, name) {
   storyOwner = name;
   activeDeck = [];
@@ -591,8 +642,6 @@ function renderDeck() {
   document.getElementById("cardTitle").innerText = c.t;
   document.getElementById("cardBody").innerText = c.b;
   document.getElementById("storyProgress").innerText = `${deckIndex + 1} / ${activeDeck.length}`;
-
-  // Feature 6: Social Proof FOMO
   document.getElementById("socialProof").innerText = `👁 ${Math.floor(Math.random()*150)+20} people felt this`;
 }
 
@@ -603,7 +652,6 @@ function moveDeck(dir) {
   renderDeck();
 }
 
-/* FEATURE 9: Card Flip Translation */
 function flipCard() {
   const card = document.getElementById("flipCard");
   const isFlipped = card.classList.toggle("flipped");
@@ -614,7 +662,6 @@ function flipCard() {
   }
 }
 
-/* FEATURE 2 & 7: Vault Save & Haptic Particles */
 function saveToVault(e) {
   createParticles(e.clientX, e.clientY);
   const c = activeDeck[deckIndex];
@@ -636,10 +683,7 @@ function createParticles(x, y) {
   }
 }
 
-// Fixed loadVault declaration to prevent error if it was missing before
-function loadVault() {
-  // Can be used for silent background tasks if needed
-}
+function loadVault() {}
 
 function renderVault() {
   const vault = JSON.parse(localStorage.getItem('alw_vault') || "[]");
@@ -654,13 +698,11 @@ function renderVault() {
   document.getElementById("vaultList").innerHTML = html || "<p style='color:var(--muted)'>Your library is empty. Save traits you resonate with.</p>";
 }
 
-/* FEATURE 20: Share Generator */
 function shareApp() {
   navigator.clipboard.writeText("https://meonix.in - Explore your little world of personalities.");
   showToast("Link copied to clipboard");
 }
 
-/* AI CHATBOT DRAWER */
 function openChat() { document.getElementById("chatDrawer").classList.add("open"); }
 function closeChat() { document.getElementById("chatDrawer").classList.remove("open"); }
 
@@ -690,7 +732,6 @@ async function sendChat() {
   log.scrollTop = log.scrollHeight;
 }
 
-/* UTILS */
 function showToast(msg) {
   const t = document.getElementById("toast");
   t.innerText = msg; t.classList.add("show");
